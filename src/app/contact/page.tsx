@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { ContactHeroAnimation } from "@/components/sections/ContactHeroAnimation";
 import { SITE_CONFIG } from "@/data/site";
 import { SERVICE_OPTIONS, type ContactFormValues } from "@/lib/validation";
 
@@ -29,6 +30,7 @@ export default async function ContactPage({
         eyebrow="Contact TEKSYNK"
         title="Let's talk about what your business needs next."
         description="Whether you are planning a new website, custom software, a Teksynk CRM rollout, or workflow automation, reach out and our team will respond during business hours."
+        aside={<ContactHeroAnimation />}
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">
