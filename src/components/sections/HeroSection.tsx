@@ -72,7 +72,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.36, ease: TEKSYNK_EASE }}
-              className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-7 max-w-lg"
+              className="mt-12 grid max-w-lg grid-cols-1 gap-5 border-t border-border pt-7 sm:grid-cols-3 sm:gap-4"
             >
               <div>
                 <p className="font-display text-sm font-bold text-navy">Business-First</p>

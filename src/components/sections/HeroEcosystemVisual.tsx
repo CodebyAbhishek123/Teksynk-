@@ -15,7 +15,8 @@ import { TEKSYNK_EASE } from "@/components/motion/MotionPrimitives";
 
 /**
  * Original abstract 3D-inspired connected business ecosystem visual.
- * Built purely with crisp CSS perspective, layered glass cards, and animated SVG conduits.
+ * - Mobile (< sm): clean flex/grid stack so cards never overlap.
+ * - Tablet/Desktop (sm+): layered isometric floating ecosystem with animated SVG conduits.
  */
 export function HeroEcosystemVisual() {
   return (
@@ -24,21 +25,21 @@ export function HeroEcosystemVisual() {
       aria-hidden="true"
     >
       {/* Ambient soft radial depth glow */}
-      <div className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_35%_25%,rgba(37,99,235,0.16),transparent_58%),radial-gradient(circle_at_80%_75%,rgba(16,24,40,0.08),transparent_52%)] blur-2xl" />
+      <div className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-[radial-gradient(circle_at_35%_25%,rgba(37,99,235,0.16),transparent_58%),radial-gradient(circle_at_80%_75%,rgba(16,24,40,0.08),transparent_52%)] blur-2xl sm:-inset-6" />
 
-      {/* Outer isometric stage */}
+      {/* Outer stage */}
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 18 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.18, ease: TEKSYNK_EASE }}
-        className="relative aspect-[1/1.02] w-full rounded-[2rem] border border-border bg-gradient-to-br from-white via-[#F7FAFF] to-[#EEF4FF] p-5 shadow-[0_32px_90px_-36px_rgba(16,24,40,0.22)] sm:p-7"
+        className="relative flex w-full flex-col gap-3 rounded-[2rem] border border-border bg-gradient-to-br from-white via-[#F7FAFF] to-[#EEF4FF] p-4 shadow-[0_32px_90px_-36px_rgba(16,24,40,0.22)] sm:block sm:aspect-[1/1.02] sm:p-7"
       >
         {/* Inner dot matrix */}
         <div className="pointer-events-none absolute inset-0 rounded-[2rem] bg-dot-subtle opacity-65 [mask-image:radial-gradient(circle_at_50%_50%,black_30%,transparent_88%)]" />
 
-        {/* Animated SVG connection conduits */}
+        {/* Animated SVG connection conduits (desktop/tablet orbital layout only) */}
         <svg
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
           viewBox="0 0 560 560"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -51,7 +52,6 @@ export function HeroEcosystemVisual() {
             </linearGradient>
           </defs>
 
-          {/* Subtle orbital rings */}
           <ellipse
             cx="280"
             cy="275"
@@ -74,7 +74,6 @@ export function HeroEcosystemVisual() {
             transform="rotate(12 280 275)"
           />
 
-          {/* Connector paths from hub to floating nodes */}
           <path
             d="M280 268 C220 230, 175 180, 142 136"
             stroke="url(#conduit-grad)"
@@ -96,11 +95,9 @@ export function HeroEcosystemVisual() {
             strokeWidth="1.5"
           />
 
-          {/* Animated data pulse dots */}
           <motion.circle
             r="3.5"
             fill="#2563EB"
-            initial={{ offsetDistance: "0%" }}
             animate={{ cx: [142, 280, 428], cy: [136, 268, 148], opacity: [0.3, 1, 0.3] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -112,11 +109,11 @@ export function HeroEcosystemVisual() {
           />
         </svg>
 
-        {/* Central 3D-inspired Teksynk System Hub */}
+        {/* Central TEKSYNK System Hub */}
         <motion.div
-          animate={{ y: [0, -6, 0] }}
+          animate={{ y: [0, -5, 0] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-          className="relative z-20 mx-auto mt-[28%] w-full max-w-[270px] rounded-2xl border border-white/80 bg-white/95 p-5 shadow-[0_28px_65px_-24px_rgba(16,24,40,0.28)] backdrop-blur-md"
+          className="relative z-20 mx-auto w-full rounded-2xl border border-white/80 bg-white/95 p-4 shadow-[0_20px_50px_-24px_rgba(16,24,40,0.22)] backdrop-blur-md sm:mt-[28%] sm:max-w-[270px] sm:p-5 sm:shadow-[0_28px_65px_-24px_rgba(16,24,40,0.28)]"
         >
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div className="flex items-center gap-2.5">
@@ -154,96 +151,107 @@ export function HeroEcosystemVisual() {
             <div className="flex items-center justify-between rounded-xl bg-secondary px-3 py-2">
               <span className="flex items-center gap-2 text-xs font-medium text-navy">
                 <Cable className="h-3.5 w-3.5 text-primary" />
-                API & Webhooks
+                API &amp; Webhooks
               </span>
               <span className="text-[11px] font-semibold text-body">Connected</span>
             </div>
           </div>
         </motion.div>
 
-        {/* Top-left floating card: Website & Lead Capture */}
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 4.8, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-6 left-5 z-10 w-[164px] rounded-2xl border border-border bg-white/95 p-3.5 shadow-[0_18px_40px_-20px_rgba(16,24,40,0.2)] backdrop-blur-sm sm:top-7 sm:left-7 sm:w-[190px]"
-        >
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-soft text-primary">
-              <BarChart3 className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-[11px] font-semibold text-navy">Web & Commerce</span>
-          </div>
-          <div className="mt-3 flex items-end gap-1.5 h-8">
-            <span className="w-full rounded-sm bg-blue-100 h-3" />
-            <span className="w-full rounded-sm bg-blue-200 h-5" />
-            <span className="w-full rounded-sm bg-blue-300 h-4" />
-            <span className="w-full rounded-sm bg-primary/80 h-7" />
-            <span className="w-full rounded-sm bg-primary h-8" />
-          </div>
-          <p className="mt-2 text-[10px] font-medium text-muted">Lead capture synced</p>
-        </motion.div>
-
-        {/* Top-right floating card: AI & Automation */}
-        <motion.div
-          animate={{ y: [0, -7, 0] }}
-          transition={{ duration: 5.4, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-8 right-5 z-10 w-[156px] rounded-2xl border border-border bg-navy p-3.5 text-white shadow-[0_20px_45px_-20px_rgba(16,24,40,0.45)] sm:top-9 sm:right-7 sm:w-[180px]"
-        >
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-blue-300">
-              <Bot className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-[11px] font-semibold text-white">AI & n8n Flows</span>
-          </div>
-          <div className="mt-3 space-y-1.5 text-[10px] text-slate-300">
-            <p className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3 w-3 text-emerald-400" />
-              Auto-route inquiry
-            </p>
-            <p className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-3 w-3 text-emerald-400" />
-              Draft follow-up
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Bottom-left floating card: WhatsApp & Communication */}
-        <motion.div
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 5.1, delay: 0.2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-6 left-5 z-10 w-[162px] rounded-2xl border border-border bg-white/95 p-3.5 shadow-[0_18px_40px_-20px_rgba(16,24,40,0.18)] backdrop-blur-sm sm:bottom-8 sm:left-7 sm:w-[188px]"
-        >
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-              <MessageSquare className="h-3.5 w-3.5" />
-            </span>
-            <span className="text-[11px] font-semibold text-navy">Communication</span>
-          </div>
-          <p className="mt-2.5 rounded-lg bg-secondary px-2.5 py-1.5 text-[10px] text-body">
-            WhatsApp &amp; email updates logged automatically.
-          </p>
-        </motion.div>
-
-        {/* Bottom-right floating card: Custom Software */}
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 4.9, delay: 1.0, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-5 bottom-7 z-10 w-[158px] rounded-2xl border border-border bg-white/95 p-3.5 shadow-[0_18px_40px_-20px_rgba(16,24,40,0.2)] backdrop-blur-sm sm:right-7 sm:bottom-9 sm:w-[182px]"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-navy">Custom Systems</span>
-            <span className="h-2 w-2 rounded-full bg-primary" />
-          </div>
-          <div className="mt-2.5 space-y-1.5">
-            <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
-              <div className="h-full w-4/5 rounded-full bg-primary" />
+        {/* Mobile clean 2x2 grid wrapper (unwraps on sm+ via sm:contents) */}
+        <div className="relative z-10 grid grid-cols-2 gap-3 sm:contents">
+          {/* Web & Commerce */}
+          <motion.div
+            animate={{ y: [0, 4, 0] }}
+            transition={{ duration: 4.8, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col justify-between rounded-2xl border border-border bg-white/95 p-3.5 shadow-[0_14px_32px_-20px_rgba(16,24,40,0.18)] backdrop-blur-sm sm:absolute sm:top-7 sm:left-7 sm:z-10 sm:w-[190px] sm:shadow-[0_18px_40px_-20px_rgba(16,24,40,0.2)]"
+          >
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                <BarChart3 className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-[11px] font-semibold text-navy leading-tight">
+                Web &amp; Commerce
+              </span>
             </div>
-            <div className="h-1.5 w-3/4 rounded-full bg-secondary overflow-hidden">
-              <div className="h-full w-3/5 rounded-full bg-navy/70" />
+            <div className="mt-3 flex h-7 items-end gap-1.5 sm:h-8">
+              <span className="h-3 w-full rounded-sm bg-blue-100" />
+              <span className="h-5 w-full rounded-sm bg-blue-200" />
+              <span className="h-4 w-full rounded-sm bg-blue-300" />
+              <span className="h-6 w-full rounded-sm bg-primary/80 sm:h-7" />
+              <span className="h-7 w-full rounded-sm bg-primary sm:h-8" />
             </div>
-          </div>
-          <p className="mt-2 text-[10px] text-muted">Role-based web apps</p>
-        </motion.div>
+            <p className="mt-2 text-[10px] font-medium text-muted">Lead capture synced</p>
+          </motion.div>
+
+          {/* AI & n8n Flows */}
+          <motion.div
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 5.4, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col justify-between rounded-2xl border border-navy bg-navy p-3.5 text-white shadow-[0_16px_36px_-20px_rgba(16,24,40,0.45)] sm:absolute sm:top-9 sm:right-7 sm:z-10 sm:w-[180px] sm:shadow-[0_20px_45px_-20px_rgba(16,24,40,0.45)]"
+          >
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-blue-300">
+                <Bot className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-[11px] font-semibold text-white leading-tight">
+                AI &amp; n8n Flows
+              </span>
+            </div>
+            <div className="mt-3 space-y-1.5 text-[10px] text-slate-300">
+              <p className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-400" />
+                Auto-route inquiry
+              </p>
+              <p className="flex items-center gap-1.5">
+                <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-400" />
+                Draft follow-up
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Communication */}
+          <motion.div
+            animate={{ y: [0, -4, 0] }}
+            transition={{ duration: 5.1, delay: 0.2, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col justify-between rounded-2xl border border-border bg-white/95 p-3.5 shadow-[0_14px_32px_-20px_rgba(16,24,40,0.16)] backdrop-blur-sm sm:absolute sm:bottom-8 sm:left-7 sm:z-10 sm:w-[188px] sm:shadow-[0_18px_40px_-20px_rgba(16,24,40,0.18)]"
+          >
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <MessageSquare className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-[11px] font-semibold text-navy leading-tight">
+                Communication
+              </span>
+            </div>
+            <p className="mt-2.5 rounded-lg bg-secondary px-2.5 py-1.5 text-[10px] leading-snug text-body">
+              WhatsApp &amp; email updates logged automatically.
+            </p>
+          </motion.div>
+
+          {/* Custom Systems */}
+          <motion.div
+            animate={{ y: [0, 4, 0] }}
+            transition={{ duration: 4.9, delay: 1.0, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col justify-between rounded-2xl border border-border bg-white/95 p-3.5 shadow-[0_14px_32px_-20px_rgba(16,24,40,0.18)] backdrop-blur-sm sm:absolute sm:right-7 sm:bottom-9 sm:z-10 sm:w-[182px] sm:shadow-[0_18px_40px_-20px_rgba(16,24,40,0.2)]"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold text-navy leading-tight">
+                Custom Systems
+              </span>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
+            </div>
+            <div className="mt-2.5 space-y-1.5">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+                <div className="h-full w-4/5 rounded-full bg-primary" />
+              </div>
+              <div className="h-1.5 w-3/4 overflow-hidden rounded-full bg-secondary">
+                <div className="h-full w-3/5 rounded-full bg-navy/70" />
+              </div>
+            </div>
+            <p className="mt-2 text-[10px] text-muted">Role-based web apps</p>
+          </motion.div>
+        </div>
       </motion.div>
     </div>
   );
