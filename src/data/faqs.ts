@@ -15,9 +15,9 @@ export const FAQS: FaqItem[] = [
       "Yes. Teksynk CRM is designed to adapt to your team's pipeline stages, lead sources, follow-up rules, and reporting needs. We can also connect it to your website forms, WhatsApp APIs, and internal workflows.",
   },
   {
-    question: "Is Teksynk HRMS currently launched?",
+    question: "What products are part of the TEKSYNK ecosystem?",
     answer:
-      "No. Teksynk HRMS is currently a planned product in our ecosystem roadmap. We are transparent about what is live versus in planning—if you are interested in updates or early discussions on attendance, leave, and payroll-readiness workflows, reach out through our contact form.",
+      "Our product suite includes Teksynk CRM (complete sales automation), Teksynk HRMS (people & payroll, simplified), TekChat (WhatsApp Business automation), and TekMeet (digital business cards and meeting scheduling).",
   },
   {
     question: "Do you work with existing software or only build from scratch?",

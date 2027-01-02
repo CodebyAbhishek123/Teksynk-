@@ -38,6 +38,8 @@ export const contactSchema = z.object({
     "AI Solutions",
     "Teksynk CRM Demo",
     "Teksynk HRMS Updates",
+    "TekChat Inquiry",
+    "TekMeet Inquiry",
     "General Inquiry",
   ]),
   message: z
@@ -61,5 +63,7 @@ export const SERVICE_OPTIONS: ContactFormValues["service"][] = [
   "AI Solutions",
   "Teksynk CRM Demo",
   "Teksynk HRMS Updates",
+  "TekChat Inquiry",
+  "TekMeet Inquiry",
   "General Inquiry",
 ];

@@ -18,9 +18,10 @@ export const SITE_CONFIG = {
     formatted: "C-902, Akshar Greens, Silvassa, Dadra & Nagar Haveli, India",
   },
   ecosystem: [
-    { label: "Teksynk CRM", href: "/products/teksynk-crm" },
-    { label: "Teksynk HRMS (Planned)", href: "/products/teksynk-hrms" },
-    { label: "TekMeet", href: "https://tekmeet.in", external: true },
+    { label: "Teksynk CRM", tagline: "Complete sales automation", href: "/products/teksynk-crm" },
+    { label: "Teksynk HRMS", tagline: "People & payroll, simplified", href: "/products/teksynk-hrms" },
+    { label: "TekChat", tagline: "WhatsApp Business automation", href: "/products/tekchat" },
+    { label: "TekMeet", tagline: "Meetings, made simple", href: "/products/tekmeet" },
   ],
 } as const;
 
@@ -52,7 +53,8 @@ export const FOOTER_COLUMNS = {
   products: [
     { label: "All Products", href: "/products" },
     { label: "Teksynk CRM", href: "/products/teksynk-crm" },
-    { label: "Teksynk HRMS (Planned)", href: "/products/teksynk-hrms" },
-    { label: "TekMeet", href: "https://tekmeet.in", external: true },
+    { label: "Teksynk HRMS", href: "/products/teksynk-hrms" },
+    { label: "TekChat", href: "/products/tekchat" },
+    { label: "TekMeet", href: "/products/tekmeet" },
   ],
 } as const;

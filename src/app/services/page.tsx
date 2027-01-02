@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { ServicesHeroAnimation } from "@/components/sections/ServicesHeroAnimation";
 import { ButtonLink } from "@/components/ui/Button";
 import { SERVICES } from "@/data/services";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
@@ -48,6 +49,7 @@ export default function ServicesPage() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </ButtonLink>
         }
+        aside={<ServicesHeroAnimation />}
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">

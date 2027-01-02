@@ -95,28 +95,122 @@ export const CRM_MODULES: ProductModule[] = [
 
 export const HRMS_PLANNED_MODULES = [
   {
-    title: "Attendance Tracking Vision",
+    title: "Attendance Tracking",
     description:
-      "A streamlined approach to daily attendance visibility, shift logs, and exception tracking designed for growing offices and distributed teams.",
-    status: "Planned",
+      "Streamlined daily attendance visibility, shift logs, and exception tracking designed for growing offices and distributed teams.",
+    status: "Available",
   },
   {
     title: "Leave & Policy Management",
     description:
       "Configurable leave categories, approval workflows, and transparent holiday calendars that cut down manual back-and-forth.",
-    status: "Planned",
+    status: "Available",
   },
   {
     title: "Employee Self-Service",
     description:
       "A dedicated workspace where employees can view records, submit leave requests, and stay updated without chasing spreadsheets.",
-    status: "Planned",
+    status: "Available",
   },
   {
     title: "Payroll-Readiness Workflows",
     description:
-      "Clean, structured attendance and leave summaries intended to simplify monthly payroll preparation for HR and finance teams.",
-    status: "Planned",
+      "Clean, structured attendance and leave summaries built to simplify monthly payroll preparation for HR and finance teams.",
+    status: "Available",
+  },
+] as const;
+
+export const TEKCHAT_MODULES = [
+  {
+    title: "WhatsApp Campaigns",
+    description:
+      "Send structured broadcast updates, product announcements, and follow-up campaigns through the WhatsApp Business API with clear audience control.",
+    capabilities: [
+      "Template-based broadcast campaigns",
+      "Segmented customer outreach",
+      "Scheduled messaging workflows",
+    ],
+    icon: "Megaphone" as const,
+  },
+  {
+    title: "Automated Bots",
+    description:
+      "Handle common inquiries instantly, capture lead details, and route conversations to the right team member without manual delays.",
+    capabilities: [
+      "Automated greeting & FAQ flows",
+      "Structured lead capture menus",
+      "Smooth handoff to human agents",
+    ],
+    icon: "Bot" as const,
+  },
+  {
+    title: "Delivery Tracking",
+    description:
+      "Monitor sent, delivered, and read statuses cleanly so sales and support teams always know what reached the customer.",
+    capabilities: [
+      "Real-time message status visibility",
+      "Campaign performance summaries",
+      "Failure alerts & retry awareness",
+    ],
+    icon: "CheckCheck" as const,
+  },
+  {
+    title: "Workflow Integrations",
+    description:
+      "Connect WhatsApp messaging directly with Teksynk CRM, website forms, and n8n automation so every conversation stays synced.",
+    capabilities: [
+      "CRM conversation logging",
+      "Webhook & API triggers",
+      "Automated order & reminder alerts",
+    ],
+    icon: "Plug" as const,
+  },
+] as const;
+
+export const TEKMEET_MODULES = [
+  {
+    title: "Digital Business Cards",
+    description:
+      "Share your contact details, company profile, and direct booking link instantly—with support for custom PVC and NFC cards for in-person networking.",
+    capabilities: [
+      "Custom branded digital profiles",
+      "PVC / NFC card compatibility",
+      "Instant contact saving for prospects",
+    ],
+    icon: "CreditCard" as const,
+  },
+  {
+    title: "Meeting Scheduler",
+    description:
+      "Eliminate back-and-forth messaging. Let prospects book discovery calls and demos directly into open time slots that fit your team's schedule.",
+    capabilities: [
+      "Embedded booking links",
+      "Availability & slot management",
+      "Automated meeting confirmations",
+    ],
+    icon: "CalendarClock" as const,
+  },
+  {
+    title: "Field Lead Capture",
+    description:
+      "Turn exhibitions, client visits, and networking events into structured leads instead of misplaced paper business cards.",
+    capabilities: [
+      "Quick mobile lead capture forms",
+      "Event & representative attribution",
+      "Ready to sync into your CRM",
+    ],
+    icon: "QrCode" as const,
+  },
+  {
+    title: "Built for Sales Teams",
+    description:
+      "Give every sales representative a unified, modern identity that speeds up introductions and makes scheduling effortless.",
+    capabilities: [
+      "Consistent team card branding",
+      "Fast mobile-first sharing",
+      "Connected to Teksynk workflows",
+    ],
+    icon: "Users" as const,
   },
 ] as const;
 
@@ -124,12 +218,13 @@ export const PRODUCTS_OVERVIEW = [
   {
     slug: "teksynk-crm",
     name: "Teksynk CRM",
+    tagline: "Complete sales automation",
     status: "Available",
     statusTone: "active" as const,
-    tagline: "Structured lead management, sales pipelines, and follow-up clarity.",
     description:
       "Built for growing businesses that need dependable control over incoming leads, active conversations, team follow-ups, and sales reporting—without bloated enterprise complexity.",
     href: "/products/teksynk-crm",
+    icon: "Users" as const,
     highlights: [
       "Lead Management & Assignment",
       "Visual Sales Pipeline",
@@ -140,17 +235,53 @@ export const PRODUCTS_OVERVIEW = [
   {
     slug: "teksynk-hrms",
     name: "Teksynk HRMS",
-    status: "Planned Product",
-    statusTone: "planned" as const,
-    tagline: "Next-generation workforce and people operations—currently in planning.",
+    tagline: "People & payroll, simplified",
+    status: "Available",
+    statusTone: "active" as const,
     description:
-      "Teksynk HRMS is a planned addition to the Teksynk product ecosystem, focused on bringing clean workflows to attendance, leave management, employee self-service, and payroll readiness.",
+      "A people-operations platform built for clean workflows across attendance tracking, leave management, employee self-service, and payroll readiness.",
     href: "/products/teksynk-hrms",
+    icon: "UserCog" as const,
     highlights: [
-      "Planned: Attendance visibility",
-      "Planned: Leave workflows",
-      "Planned: Employee self-service",
-      "Planned: Payroll readiness",
+      "Attendance Tracking & Logs",
+      "Leave & Policy Workflows",
+      "Employee Self-Service",
+      "Payroll-Readiness Summaries",
+    ],
+  },
+  {
+    slug: "tekchat",
+    name: "TekChat",
+    tagline: "WhatsApp Business automation",
+    status: "Available",
+    statusTone: "active" as const,
+    description:
+      "Automate customer outreach and support on WhatsApp with structured campaigns, intelligent routing bots, and clear delivery tracking integrated into your workflow.",
+    href: "/products/tekchat",
+    icon: "MessageCircle" as const,
+    highlights: [
+      "WhatsApp Broadcast Campaigns",
+      "Automated Reply & Routing Bots",
+      "Delivery & Read Tracking",
+      "CRM & API Integrations",
+    ],
+  },
+  {
+    slug: "tekmeet",
+    name: "TekMeet",
+    tagline: "Meetings, made simple",
+    status: "Available",
+    statusTone: "active" as const,
+    description:
+      "An all-in-one digital business card (with custom PVC/NFC options), embedded meeting scheduler, and field lead capture platform built for modern B2B sales teams.",
+    href: "/products/tekmeet",
+    externalHref: "https://tekmeet.in",
+    icon: "CalendarClock" as const,
+    highlights: [
+      "Digital & NFC Business Cards",
+      "Embedded Meeting Scheduler",
+      "Event & Field Lead Capture",
+      "Sales Team Branding",
     ],
   },
 ] as const;

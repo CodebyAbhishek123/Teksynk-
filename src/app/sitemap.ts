@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/products",
     "/products/teksynk-crm",
     "/products/teksynk-hrms",
+    "/products/tekchat",
+    "/products/tekmeet",
     "/solutions",
     "/process",
     "/contact",

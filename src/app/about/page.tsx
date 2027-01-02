@@ -77,9 +77,9 @@ export default function AboutPage() {
                 </dd>
               </div>
               <div className="border-b border-border pb-3">
-                <dt className="text-muted text-xs">Featured Product</dt>
+                <dt className="text-muted text-xs">Product Suite</dt>
                 <dd className="mt-1 font-semibold text-navy">
-                  Teksynk CRM (Available) · Teksynk HRMS (Planned)
+                  Teksynk CRM, Teksynk HRMS, TekChat &amp; TekMeet
                 </dd>
               </div>
               <div>
