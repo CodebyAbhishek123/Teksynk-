@@ -56,15 +56,7 @@ cp .env.example .env.local
 ```
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://teksynk.com
-
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=
-SMTP_PASS=
-CONTACT_FROM_EMAIL=no-reply@teksynk.com
-CONTACT_TO_EMAIL=info@teksynk.com
+NEXT_PUBLIC_Sm
 ```
 
 > If SMTP variables are not configured, `/api/contact` honestly returns HTTP `503` (`EMAIL_NOT_CONFIGURED`) with direct contact links instead of simulating delivery.
